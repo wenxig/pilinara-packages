@@ -623,9 +623,9 @@ class FloatingActionButton extends StatelessWidget {
       result = Tooltip(message: tooltip, child: result);
     }
 
-    if (heroTag != null) {
-      result = Hero(tag: heroTag!, child: result);
-    }
+    // if (heroTag != null) {
+    //   result = Hero(tag: heroTag!, child: result);
+    // }
 
     return MergeSemantics(child: result);
   }

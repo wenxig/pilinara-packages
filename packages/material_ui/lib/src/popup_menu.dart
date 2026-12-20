@@ -456,6 +456,11 @@ class PopupMenuItemState<T, W extends PopupMenuItem<T>> extends State<W> {
         data: IconThemeData(opacity: isDark ? 0.5 : 0.38),
         child: item,
       );
+    } else {
+      item = IconTheme.merge(
+        data: IconThemeData(color: style.color),
+        child: item,
+      );
     }
 
     return MergeSemantics(
@@ -1022,6 +1027,9 @@ class _PopupMenuRoute<T> extends PopupRoute<T> {
 
   @override
   final String barrierLabel;
+
+  @override
+  bool get isMenu => true;
 
   @override
   Widget buildPage(

@@ -2680,6 +2680,7 @@ class ScaffoldState extends State<Scaffold>
     final LocalHistoryEntry? entry = isPersistent
         ? null
         : LocalHistoryEntry(
+            popGestureEnabled: true,
             onRemove: () {
               if (!removedEntry && _currentBottomSheet?._widget == bottomSheet && !doingDispose) {
                 removeCurrentBottomSheet();
@@ -3485,7 +3486,9 @@ class _DismissDrawerAction extends DismissAction {
 class ScaffoldFeatureController<T extends Widget, U> {
   const ScaffoldFeatureController._(this._widget, this._completer, this.close, this.setState);
   final T _widget;
+  T get widget => _widget;
   final Completer<U> _completer;
+  Completer<U> get completer => _completer;
 
   /// Completes when the feature controlled by this object is no longer visible.
   Future<U> get closed => _completer.future;
@@ -3496,6 +3499,9 @@ class ScaffoldFeatureController<T extends Widget, U> {
   /// Mark the feature (e.g., bottom sheet or snack bar) as needing to rebuild.
   final StateSetter? setState;
 }
+
+typedef StandardBottomSheet = _StandardBottomSheet;
+typedef StandardBottomSheetState<T extends _StandardBottomSheet> = _StandardBottomSheetState<T>;
 
 class _StandardBottomSheet extends StatefulWidget {
   const _StandardBottomSheet({
@@ -3534,7 +3540,7 @@ class _StandardBottomSheet extends StatefulWidget {
   _StandardBottomSheetState createState() => _StandardBottomSheetState();
 }
 
-class _StandardBottomSheetState extends State<_StandardBottomSheet> {
+class _StandardBottomSheetState<T extends _StandardBottomSheet> extends State<T> {
   ParametricCurve<double> animationCurve = _standardBottomSheetCurve;
 
   @override
@@ -3552,7 +3558,7 @@ class _StandardBottomSheetState extends State<_StandardBottomSheet> {
   }
 
   @override
-  void didUpdateWidget(_StandardBottomSheet oldWidget) {
+  void didUpdateWidget(T oldWidget) {
     super.didUpdateWidget(oldWidget);
     assert(widget.animationController == oldWidget.animationController);
   }
@@ -3562,12 +3568,12 @@ class _StandardBottomSheetState extends State<_StandardBottomSheet> {
     widget.onClosing?.call();
   }
 
-  void _handleDragStart(DragStartDetails details) {
+  void handleDragStart(DragStartDetails details) {
     // Allow the bottom sheet to track the user's finger accurately.
     animationCurve = Curves.linear;
   }
 
-  void _handleDragEnd(DragEndDetails details, {bool? isClosing}) {
+  void handleDragEnd(DragEndDetails details, {bool? isClosing}) {
     // Allow the bottom sheet to animate smoothly from its current position.
     animationCurve = Split(widget.animationController.value, endCurve: _standardBottomSheetCurve);
   }
@@ -3628,8 +3634,8 @@ class _StandardBottomSheetState extends State<_StandardBottomSheet> {
             animationController: widget.animationController,
             enableDrag: widget.enableDrag,
             showDragHandle: widget.showDragHandle,
-            onDragStart: _handleDragStart,
-            onDragEnd: _handleDragEnd,
+            onDragStart: handleDragStart,
+            onDragEnd: handleDragEnd,
             onClosing: widget.onClosing!,
             // Extends the Material behind the keyboard. Always present, so the
             // content keeps its state when the keyboard shows or hides.
@@ -3669,7 +3675,17 @@ class PersistentBottomSheetController
     this._isLocalHistoryEntry,
   ) : super._();
 
+  const PersistentBottomSheetController(
+    super.widget,
+    super.completer,
+    super.close,
+    StateSetter super.setState,
+    this._isLocalHistoryEntry,
+  ) : super._();
+
   final bool _isLocalHistoryEntry;
+
+  bool get isLocalHistoryEntry => _isLocalHistoryEntry;
 }
 
 enum _ScaffoldAspect { geometry, hasDrawer, drawerExpanded, endDrawerExpanded }
