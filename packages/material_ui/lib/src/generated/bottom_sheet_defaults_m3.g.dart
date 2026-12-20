@@ -7,6 +7,8 @@
 //   packages/material_ui/tool/gen_defaults/bin/gen_defaults.dart.
 part of '../bottom_sheet.dart';
 
+typedef BottomSheetDefaultsM3 = _BottomSheetDefaultsM3;
+
 class _BottomSheetDefaultsM3 extends BottomSheetThemeData {
   _BottomSheetDefaultsM3(this.context)
     : super(
