@@ -1,0 +1,38 @@
+{
+  "material-common": {
+    "sha": "cf1f9c35833146cadf0ac40d9be27c8ae39a59c9",
+    "base": "b00e2026abcd4645ae5ea8f826315f2bdd6f7cc9",
+    "path": "packages/material_ui",
+    "repo": "wenxig/pilinara-packages",
+    "upstream": "flutter/packages",
+    "track": "material_ui-v",
+    "package": "material_ui"
+  },
+  "material-android": {
+    "sha": "9301c4e7b94ec4f4ead9414b4be30883eef656ed",
+    "base": "b00e2026abcd4645ae5ea8f826315f2bdd6f7cc9",
+    "path": "packages/material_ui",
+    "repo": "wenxig/pilinara-packages",
+    "upstream": "flutter/packages",
+    "track": "material_ui-v",
+    "package": "material_ui"
+  },
+  "material-ios": {
+    "sha": "25828362beb6d4a9abf270303c621eb22cb0e05b",
+    "base": "b00e2026abcd4645ae5ea8f826315f2bdd6f7cc9",
+    "path": "packages/material_ui",
+    "repo": "wenxig/pilinara-packages",
+    "upstream": "flutter/packages",
+    "track": "material_ui-v",
+    "package": "material_ui"
+  },
+  "cupertino-ios": {
+    "sha": "94c82296c75270477788bb11c2c74e8d0ae151a5",
+    "base": "616eb67403d5c3b34847b2b85c79320099c8f6f8",
+    "path": "packages/cupertino_ui",
+    "repo": "wenxig/pilinara-packages",
+    "upstream": "flutter/packages",
+    "track": "cupertino_ui-v",
+    "package": "cupertino_ui"
+  }
+}
